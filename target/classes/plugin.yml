@@ -1,0 +1,35 @@
+name: PlotPlugin
+version: '1.0.0'
+main: com.seuserver.plotplugin.PlotPlugin
+api-version: '1.17'
+description: Plugin de plots com integração de rankup/prestígio
+authors: [ SeuServidor ]
+
+commands:
+  plot:
+    description: Comando principal de plots
+    usage: /plot <subcomando> | /help para ajuda
+    aliases: [ p, plots, is, ilha, plotar ]
+
+permissions:
+  plotplugin.use:
+    description: Usar comandos básicos de plot
+    default: true
+  plotplugin.admin:
+    description: Acesso aos comandos administrativos de plot
+    default: op
+  plotplugin.admin.bypass:
+    description: Bypass completo das proteções de plot (toggle com /p admin bypass)
+    default: op
+  plotplugin.flag.pvp:
+    description: Pode ativar PVP no próprio plot
+    default: false
+  plotplugin.biome:
+    description: Pode alterar o biome do próprio plot
+    default: true
+  plotplugin.warp:
+    description: Pode criar warps no próprio plot
+    default: true
+  plotplugin.visit:
+    description: Pode visitar plots de outros jogadores
+    default: true

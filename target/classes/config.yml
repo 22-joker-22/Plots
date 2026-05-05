@@ -1,0 +1,127 @@
+# ==============================
+#   PlotPlugin - Configuração
+# ==============================
+
+plot-world: plotworld
+
+# Espaço de void entre células do grid (não altere sem entender o impacto)
+cell-gap: 256
+
+# Tamanho máximo reservado por slot — deve ser >= ao maior prestige-sizes
+max-slot-size: 512
+
+# Tamanho por nível de prestígio (índice 0 = sem prestígio)
+# SEMPRE use números ÍMPARES — o plot cresce simetricamente a partir do centro
+prestige-sizes:
+  - 1    # prestígio 0  →  1x1
+  - 3    # prestígio 1  →  3x3  (9 blocos)
+  - 5    # prestígio 2  →  5x5
+  - 7    # prestígio 3  →  7x7
+  - 9    # prestígio 4  →  9x9
+  - 13   # prestígio 5  →  13x13
+  - 17   # prestígio 6  →  17x17
+  - 25   # prestígio 7  →  25x25
+  - 33   # prestígio 8  →  33x33
+  - 49   # prestígio 9  →  49x49
+  - 65   # prestígio 10 →  65x65
+
+# Material do chão do plot
+floor-material: GRASS_BLOCK
+
+# Material da borda (última fileira do chão — marcador visual)
+border-floor-material: STONE_BRICKS
+
+# ── WorldBorder por jogador ───────────────────────────────────────────────
+world-border:
+  # Sem dano — a border age como parede, o jogador é bloqueado e empurrado de volta
+  # Blocos antes da borda em que o aviso visual vermelho aparece na tela
+  warning-distance: 2
+  # Tempo (segundos) em que o aviso aparece ao se aproximar (0 = instantâneo)
+  warning-time: 0
+
+# ── Animação de evolução ──────────────────────────────────────────────────
+animation:
+  enabled: true
+  # Ticks entre cada anel de expansão (menor = mais rápido)
+  ticks-per-ring: 3
+  # Partícula em cada bloco do anel
+  particle: TOTEM_OF_UNDYING
+  # Partícula especial no centro ao concluir
+  mid-particle: END_ROD
+  # Som tocado a cada anel colocado
+  ring-sound: BLOCK_AMETHYST_BLOCK_CHIME
+  # Som ao concluir a expansão
+  finish-sound: ENTITY_PLAYER_LEVELUP
+  # A WorldBorder cresce junto com a animação (false = já abre no tamanho final)
+  border-follows-animation: true
+
+# ── Milestones — broadcast para todos ao atingir certo nível ─────────────
+milestones:
+  enabled: true
+  entries:
+    - prestige: 1
+      size: 9
+      message: "\n&8 &m                                                  \n &6&l✦ &eEvolução de Plot! &6&l✦\n &7O plot de &e{player} &7cresceu para &6{size}x{size} &7blocos! &8[Prestígio &6{prestige}&8]\n&8 &m                                                  \n"
+    - prestige: 2
+      size: 17
+      message: "\n&8 &m                                                  \n &b&l✦ &aEvolução de Plot! &b&l✦\n &7O plot de &a{player} &7cresceu para &b{size}x{size} &7blocos! &8[Prestígio &b{prestige}&8]\n&8 &m                                                  \n"
+    - prestige: 3
+      size: 25
+      message: "\n&8 &m                                                  \n &d&l✦ &5Evolução de Plot! &d&l✦\n &7O plot de &5{player} &7cresceu para &d{size}x{size} &7blocos! &8[Prestígio &d{prestige}&8]\n&8 &m                                                  \n"
+    - prestige: 4
+      size: 33
+      message: "\n&8 &m                                                  \n &c&l✦ &4Plot Épico! &c&l✦\n &7O plot de &c{player} &7cresceu para &4{size}x{size} &7blocos! &8[Prestígio &c{prestige}&8]\n&8 &m                                                  \n"
+    - prestige: 5
+      size: 49
+      message: "\n&8 &m                                                  \n &6&l★ &ePlot LENDÁRIO! &6&l★\n &7O plot de &6{player} &7atingiu &e{size}x{size} &7blocos! &8[Prestígio &6{prestige}&8]\n&8 &m                                                  \n"
+    - prestige: 10
+      size: 257
+      message: "\n&8 &m                                                  \n &6&l★★ &ePLOT MÁXIMO ATINGIDO! &6&l★★\n &a✦ &6{player} &aatingiu o plot máximo de &e{size}x{size} &7blocos!\n&8 &m                                                  \n"
+
+# ── Mensagens ─────────────────────────────────────────────────────────────
+messages:
+  prefix: "&8[&6Plot&8] &r"
+  no-plot: "&cVocê não tem um plot. Use &e/p auto &cpara reivindicar um."
+  no-permission: "&cVocê não tem permissão para isso."
+  plot-claimed: "&aPlot reivindicado com sucesso! &8[&e1x1&8]"
+  plot-expanded: "&aPlot expandido para &e{size}x{size}&a! &8[Prestígio &6{prestige}&8]"
+  plot-max-size: "&cSeu plot já está no tamanho máximo!"
+  already-has-plot: "&cVocê já tem um plot! Use &e/p home &cpara ir até ele."
+  no-plots-available: "&cNão há slots disponíveis no momento."
+  player-not-found: "&cJogador não encontrado."
+  player-not-online: "&cJogador não está online."
+  not-in-plot: "&cVocê não está dentro de nenhum plot."
+  not-your-plot: "&cVocê não tem permissão nesse plot."
+  plot-cleared: "&aPlot limpo com sucesso!"
+  plot-deleted: "&aPlot deletado com sucesso."
+  member-added: "&a{player} adicionado ao seu plot."
+  member-removed: "&a{player} removido do seu plot."
+  member-already: "&c{player} já é membro do seu plot."
+  member-not-found: "&c{player} não é membro do seu plot."
+  player-kicked: "&a{player} foi expulso do seu plot."
+  player-denied: "&c{player} foi banido do seu plot."
+  player-undenied: "&a{player} pode entrar no seu plot novamente."
+  you-were-added: "&aVocê foi adicionado ao plot de &e{owner}&a."
+  you-were-kicked: "&cVocê foi expulso do plot de &e{owner}&c."
+  you-were-denied: "&cVocê foi banido do plot de &e{owner}&c."
+  no-build-here: "&cVocê não pode construir aqui."
+  no-break-here: "&cVocê não pode quebrar blocos aqui."
+  no-interact-here: "&cVocê não pode interagir aqui."
+  denied-entry: "&cVocê está banido desse plot!"
+  flag-set: "&aFlag &e{flag} &adefinida como &e{value}&a."
+  flag-invalid: "&cFlag inválida. Disponíveis: &f{flags}"
+  visit-tp: "&aTeleportado para o plot de &e{player}&a."
+  home-tp: "&aTeleportado para seu plot!"
+  spawn-set: "&aSpawn do plot definido aqui."
+  spawn-not-set: "&7Spawn personalizado não definido, teleportando ao centro."
+  configs-reloaded: "&aConfigs recarregadas com sucesso."
+  bypass-on: "&aBypass de proteção &2ATIVADO&a."
+  bypass-off: "&cBypass de proteção &4DESATIVADO&c."
+  animation-started: "&7Evolução iniciando... aguarde a animação!"
+  already-denied: "&c{player} já está banido do seu plot."
+  not-denied: "&c{player} não está banido do seu plot."
+  biome-set: "&aBiome alterado para &e{biome}&a."
+  warp-set: "&aWarp &e{name} &adefinido."
+  warp-deleted: "&aWarp &e{name} &adeletado."
+  warp-not-found: "&cWarp &e{name} &cnão encontrado."
+  warp-tp: "&aTeleportado para o warp &e{name}&a."
